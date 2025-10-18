@@ -1,0 +1,153 @@
+:root {
+  --bg: #FDF8F0; /* 米白，宣纸色 */
+  --panel: #F5EFE6; /* 浅米色，古籍纸张 */
+  --text: #332B20; /* 墨黑，深沉 */
+  --muted: #8C7D6B; /* 灰褐色，古朴 */
+  --primary: #3A7D60; /* 玉绿色，雅致 */
+  --secondary: #A64B3D; /* 朱红色，点缀 */
+  --accent: #D4AF37; /* 古铜金，强调 */
+  --warning: #CD5C5C; /* 铁锈红，警示 */
+  --info: #2E8B57; /* 翡翠绿，信息 */
+  --border: #D1C7B7; /* 浅灰褐，边框 */
+  --shadow: 0 4px 12px rgba(0,0,0,0.08); /* 柔和阴影 */
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif; /* 古风字体 */
+  color: var(--text);
+  /* 古风背景纹理，请将 'path/to/ancient-pattern.png' 替换为实际图片路径 */
+  background: var(--bg) url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djEySDI0VjM0aDEyem0wLTMyVjE0SDI0VjJoMTJ6TTEyIDM0djEySDBWMzRoMTJ6TTEyIDJWMTRIMFYyaDEyek00OCAxOHYxMkgzNlYxOGgxMnptMC0xNlY2SDM2VjJoMTJ6TTI0IDE4djEySDEyVjE4aDEyek0wIDE4djEySDEyVjE4SDB6TTM2IDQ4djEySDI0VjQ4aDEyek0xMiA0OHYxMkgwVjQ4aDEyek00OCAzNHYxMkgzNlYzNGgxMnptMC0xNlY2SDM2VjJoMTJ6Ii8+PC9nPjwvZz48L3N2Zz4=') repeat;
+  background-size: 60px 60px; /* 调整图案大小 */
+}
+
+/* Layout */
+.app { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; }
+.app-header, .app-footer { border-bottom: 1px solid var(--border); background: var(--panel); backdrop-filter: blur(8px); }
+.app-footer { border-top: 1px solid var(--border); padding: 12px 20px; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 12px 20px; }
+.brand-title { color: var(--text); text-decoration: none; font-weight: 600; }
+.logo { font-size: 20px; color: var(--primary); } /* 标志颜色 */
+.nav { display: flex; gap: 8px; padding: 0 20px 12px 20px; }
+.nav-link { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 6px; transition: all 0.2s ease-in-out; }
+.nav-link:hover { color: var(--primary); background: rgba(58, 125, 96, 0.1); } /* 悬停效果 */
+.nav-link.active, .router-link-active.nav-link { color: var(--primary); background: rgba(58, 125, 96, 0.2); border: 1px solid var(--primary); }
+
+.app-main { padding: 20px 30px; } /* 增加内边距 */
+
+/* Workspace */
+.workspace { display: grid; grid-template-columns: 300px 1fr 380px; /* 调整列宽 */ grid-template-rows: 1fr auto; gap: 18px; /* 增加间距 */ }
+.workspace-left, .workspace-right, .workspace-center, .workspace-bottom {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 15px; /* 调整圆角 */ padding: 20px; /* 增加内边距 */
+  box-shadow: var(--shadow); /* 使用新的阴影变量 */
+}
+.workspace-bottom { grid-column: 1 / -1; }
+
+/* Components */
+.toolbar h3, .ai-chat h3 { margin: 0 0 10px; color: var(--primary); font-size: 1.4rem; } /* 标题样式 */
+.field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; } /* 增加间距 */
+.field label { color: var(--text); font-weight: 600; } /* 标签样式 */
+.field input, .field select {
+  background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  padding: 10px 12px; border-radius: 10px; outline: none; /* 调整圆角和内边距 */
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); /* 更柔和的内阴影 */
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(58, 125, 96, 0.2); /* 焦点阴影 */
+}
+.hint { color: var(--muted); font-size: 0.85rem; margin-top: 4px; } /* 提示文字样式 */
+
+.editor-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; } /* 增加间距 */
+.editor-input {
+  width: 100%; min-height: 200px; background: var(--panel); border: 1px solid var(--border);
+  color: var(--text); padding: 15px; border-radius: 10px; resize: vertical; /* 调整内边距和圆角 */
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); /* 更柔和的内阴影 */
+  line-height: 1.8; /* 增加行高 */
+}
+.editor-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(58, 125, 96, 0.2); /* 焦点阴影 */
+}
+.editor-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; } /* 增加间距 */
+.metric { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: var(--shadow); transition: transform 0.2s ease-in-out; } /* 调整样式 */
+.metric:hover { transform: translateY(-3px); } /* 悬停效果 */
+.metric .value { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+.metric .label { font-size: 0.9rem; color: var(--muted); }
+.editor-suggestions { margin-top: 20px; }
+.editor-suggestions h4 { margin: 0 0 10px; color: var(--text); font-size: 1.1rem; }
+
+.ai-chat .chat-window {
+  height: 280px; overflow-y: auto; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 15px; /* 调整内边距和圆角 */
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); /* 更柔和的内阴影 */
+}
+.chat-msg { margin: 10px 0; display: flex; }
+.chat-msg.user { justify-content: flex-end; }
+.chat-msg.user .msg-bubble { background: var(--primary); color: #fff; border-radius: 15px 15px 0 15px; padding: 10px 15px; max-width: 70%; }
+.chat-msg.assistant .msg-bubble { background: var(--border); color: var(--text); border-radius: 15px 15px 15px 0; padding: 10px 15px; max-width: 70%; }
+.chat-msg.user pre, .chat-msg.assistant pre { background: transparent; margin: 0; white-space: pre-wrap; word-break: break-word; }
+.chat-input { display: flex; gap: 10px; margin-top: 15px; } /* 增加间距 */
+.chat-input input {
+  flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  padding: 10px 12px; border-radius: 10px; /* 调整内边距和圆角 */
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); /* 更柔和的内阴影 */
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.chat-input input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(58, 125, 96, 0.2); /* 焦点阴影 */
+}
+.chat-input .btn {
+  padding: 10px 15px; /* 调整按钮内边距 */
+  font-size: 0.9rem;
+}
+
+.drafts-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.drafts-list { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip {
+  background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  padding: 8px 12px; border-radius: 999px; /* 更圆润 */
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08); /* 柔和阴影 */
+  cursor: pointer;
+}
+.chip:hover {
+  background: rgba(58, 125, 96, 0.1);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.page h2 { margin: 0 0 15px; color: var(--primary); font-size: 1.8rem; border-bottom: 2px solid var(--border); padding-bottom: 10px; } /* 页面标题样式 */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; } /* 响应式网格 */
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 15px; padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease-in-out;
+}
+.card:hover { transform: translateY(-5px); } /* 悬停效果 */
+.list { padding-left: 20px; }
+.list.small { font-size: 0.85rem; color: var(--muted); }
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+.btn {
+  background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  padding: 10px 18px; border-radius: 10px; cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08); /* 柔和阴影 */
+  font-weight: 500;
+}
+.btn:hover {
+  background: rgba(58, 125, 96, 0.1);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary:hover {
+  background: #2E8B57; /* 深一点的绿色 */
+  border-color: #2E8B57;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }

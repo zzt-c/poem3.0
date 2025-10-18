@@ -1,0 +1,29 @@
+# Node/Vite/Express common
+node_modules/
+dist/
+build/
+coverage/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vite/Temp
+.vite/
+.temp/
+.tmp/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Editor/OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Supabase
+supabase/.branches
